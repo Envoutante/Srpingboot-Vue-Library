@@ -1,0 +1,29 @@
+server:
+  port: 9090
+
+spring:
+  datasource:
+    dynamic:
+      primary: master # 设置默认数据源
+      strict: false   # 是否严格匹配数据源，false时未匹配到则使用默认数据源
+      datasource:
+        master: # 默认数据源
+          url: jdbc:mysql://localhost:3306/site1_db
+          username: root
+          password: 123456
+          driver-class-name: com.mysql.cj.jdbc.Driver
+        site2: # 第二个站点数据源
+          url: jdbc:mysql://localhost:3306/site2_db
+          username: root
+          password: 123456
+          driver-class-name: com.mysql.cj.jdbc.Driver
+        site3: # 第三个站点数据源
+          url: jdbc:mysql://localhost:3306/site3_db
+          username: root
+          password: 123456
+          driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+

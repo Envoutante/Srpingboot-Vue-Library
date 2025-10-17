@@ -21,135 +21,200 @@ SET FOREIGN_KEY_CHECKS = 0;
 -- Table structure for book
 -- ----------------------------
 DROP TABLE IF EXISTS `book`;
-CREATE TABLE `book`  (
-  `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT 'id',
-  `isbn` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书编号',
-  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '名称',
-  `price` decimal(10, 2) NULL DEFAULT NULL COMMENT '价格',
-  `author` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '作者',
-  `publisher` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '出版社',
-  `create_time` date NULL DEFAULT NULL COMMENT '出版时间',
-  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '0：未归还 1：已归还',
-  `borrownum` int(0) NOT NULL COMMENT '此书被借阅次数',
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 15 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+CREATE TABLE `book`
+(
+    `id`          bigint(0)                                                     NOT NULL AUTO_INCREMENT COMMENT 'id',
+    `isbn`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书编号',
+    `name`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '名称',
+    `price`       decimal(10, 2)                                                NULL DEFAULT NULL COMMENT '价格',
+    `author`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '作者',
+    `publisher`   varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '出版社',
+    `create_time` date                                                          NULL DEFAULT NULL COMMENT '出版时间',
+    `status`      varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci   NOT NULL COMMENT '0：未归还 1：已归还',
+    `borrownum`   int(0)                                                        NOT NULL COMMENT '此书被借阅次数',
+    PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB
+  AUTO_INCREMENT = 15
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci
+  ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of book
 -- ----------------------------
-INSERT INTO `book` VALUES (9, '12341541321', '十万个为什么', 15.00, '小王', '宁波大学出版社', '2014-12-16', '1', 7);
-INSERT INTO `book` VALUES (10, '2312315132131', '五万个为什么', NULL, NULL, NULL, NULL, '1', 3);
-INSERT INTO `book` VALUES (11, '25213121232', '一万个为什么', NULL, NULL, NULL, NULL, '1', 5);
-INSERT INTO `book` VALUES (12, '3213123123', '操作系统', NULL, NULL, NULL, NULL, '0', 8);
-INSERT INTO `book` VALUES (13, '345621212321', '伊索寓言', NULL, NULL, NULL, NULL, '0', 9);
-INSERT INTO `book` VALUES (15, '54112312321', '格林童话', NULL, NULL, NULL, NULL, '1', 1);
+INSERT INTO `book` (`isbn`, `name`, `price`, `author`, `publisher`, `create_time`, `status`, `borrownum`)
+VALUES ('9787020002207', '红楼梦', 68.00, '曹雪芹', '人民文学出版社', '2018-01-01', '1', 15),
+       ('9787020024759', '活着', 35.00, '余华', '作家出版社', '2017-05-01', '1', 23),
+       ('9787530215593', '百年孤独', 55.00, '加西亚·马尔克斯', '南海出版公司', '2017-08-01', '0', 8),
+       ('9787536692930', '三体', 45.00, '刘慈欣', '重庆出版社', '2016-06-01', '1', 31),
+       ('9787506365437', '1984', 32.00, '乔治·奥威尔', '北京十月文艺出版社', '2015-04-01', '1', 12),
+       ('9787544253994', '小王子', 22.00, '安托万·德·圣埃克苏佩里', '人民文学出版社', '2019-03-01', '1', 18),
+       ('9787020042494', '围城', 39.00, '钱钟书', '人民文学出版社', '2017-11-01', '0', 6),
+       ('9787544270878', '解忧杂货店', 39.50, '东野圭吾', '南海出版公司', '2018-07-01', '1', 27),
+       ('9787508647357', '人类简史', 58.00, '尤瓦尔·赫拉利', '中信出版社', '2017-02-01', '1', 20),
+       ('9787544291163', '白夜行', 39.50, '东野圭吾', '南海出版公司', '2018-01-01', '0', 9),
+       ('9787208061644', '追风筝的人', 36.00, '卡勒德·胡赛尼', '上海人民出版社', '2016-09-01', '1', 25),
+       ('9787532755297', '月亮与六便士', 28.00, '威廉·萨默塞特·毛姆', '上海译文出版社', '2017-06-01', '1', 14),
+       ('9787020098378', '平凡的世界', 75.00, '路遥', '人民文学出版社', '2015-12-01', '0', 11),
+       ('9787544267242', '嫌疑人X的献身', 35.00, '东野圭吾', '南海出版公司', '2018-05-01', '1', 22),
+       ('9787532768303', '挪威的森林', 42.00, '村上春树', '上海译文出版社', '2018-08-01', '1', 19),
+       ('9787108012930', '万历十五年', 26.00, '黄仁宇', '生活·读书·新知三联书店', '2017-10-01', '1', 7),
+       ('9787559403902', '房思琪的初恋乐园', 45.00, '林奕含', '北京联合出版公司', '2018-09-01', '0', 5),
+       ('9787530218792', '人生海海', 55.00, '麦家', '北京十月文艺出版社', '2019-05-01', '1', 16),
+       ('9787540489250', '云边有个小卖部', 42.00, '张嘉佳', '湖南文艺出版社', '2018-11-01', '1', 21),
+       ('9787544294034', '霍乱时期的爱情', 48.00, '加西亚·马尔克斯', '南海出版公司', '2017-03-01', '0', 10);
+
 
 -- ----------------------------
 -- Table structure for bookwithuser
 -- ----------------------------
 DROP TABLE IF EXISTS `bookwithuser`;
-CREATE TABLE `bookwithuser`  (
-  `id` bigint(0) NOT NULL COMMENT '读者id',
-  `isbn` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图书编号',
-  `book_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书名',
-  `nick_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '读者姓名',
-  `lendtime` datetime(0) NULL DEFAULT NULL COMMENT '借阅时间',
-  `deadtime` datetime(0) NULL DEFAULT NULL COMMENT '应归还时间',
-  `prolong` int(0) NULL DEFAULT NULL COMMENT '续借次数',
-  PRIMARY KEY (`book_name`) USING BTREE,
-  INDEX `id`(`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+CREATE TABLE `bookwithuser`
+(
+    `id`        bigint(0)                                                     NOT NULL COMMENT '读者id',
+    `isbn`      varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图书编号',
+    `book_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书名',
+    `nick_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '读者姓名',
+    `lendtime`  datetime(0)                                                   NULL DEFAULT NULL COMMENT '借阅时间',
+    `deadtime`  datetime(0)                                                   NULL DEFAULT NULL COMMENT '应归还时间',
+    `prolong`   int(0)                                                        NULL DEFAULT NULL COMMENT '续借次数',
+    PRIMARY KEY (`book_name`) USING BTREE,
+    INDEX `id` (`id`) USING BTREE
+) ENGINE = InnoDB
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci
+  ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of bookwithuser
 -- ----------------------------
-INSERT INTO `bookwithuser` VALUES (14, '345621212321', '伊索寓言', '123456', '2021-12-22 17:30:48', '2022-02-20 17:30:48', 0);
-INSERT INTO `bookwithuser` VALUES (14, '3213123123', '操作系统', '123456', '2021-10-12 17:30:42', '2021-12-14 17:30:42', 1);
+INSERT INTO `bookwithuser` (`id`, `isbn`, `book_name`, `nick_name`, `lendtime`, `deadtime`, `prolong`)
+VALUES (1001, '9787020002207', '红楼梦', '张三', '2023-10-01 09:30:00', '2023-10-15 09:30:00', 0),
+       (1002, '9787020024759', '活着', '李四', '2023-10-02 14:20:00', '2023-10-16 14:20:00', 1),
+       (1003, '9787530215593', '百年孤独', '王五', '2023-10-03 10:15:00', '2023-10-17 10:15:00', 0),
+       (1004, '9787536692930', '三体', '赵六', '2023-10-04 16:45:00', '2023-10-18 16:45:00', 2),
+       (1005, '9787506365437', '1984', '钱七', '2023-10-05 11:30:00', '2023-10-19 11:30:00', 0),
+       (1006, '9787544253994', '小王子', '孙八', '2023-10-06 13:25:00', '2023-10-20 13:25:00', 1),
+       (1007, '9787020042494', '围城', '周九', '2023-10-07 09:10:00', '2023-10-21 09:10:00', 0),
+       (1008, '9787544270878', '解忧杂货店', '吴十', '2023-10-08 15:40:00', '2023-10-22 15:40:00', 1),
+       (1009, '9787508647357', '人类简史', '郑一', '2023-10-09 10:55:00', '2023-10-23 10:55:00', 0),
+       (1010, '9787544291163', '白夜行', '王二', '2023-10-10 14:30:00', '2023-10-24 14:30:00', 2),
+       (1011, '9787208061644', '追风筝的人', '李三', '2023-10-11 08:45:00', '2023-10-25 08:45:00', 0),
+       (1012, '9787532755297', '月亮与六便士', '张四', '2023-10-12 12:20:00', '2023-10-26 12:20:00', 1),
+       (1013, '9787020098378', '平凡的世界', '赵五', '2023-10-13 16:10:00', '2023-10-27 16:10:00', 0),
+       (1014, '9787544267242', '嫌疑人X的献身', '钱六', '2023-10-14 09:35:00', '2023-10-28 09:35:00', 1),
+       (1015, '9787532768303', '挪威的森林', '孙七', '2023-10-15 13:50:00', '2023-10-29 13:50:00', 0),
+       (1016, '9787108012930', '万历十五年', '周八', '2023-10-16 11:15:00', '2023-10-30 11:15:00', 2),
+       (1017, '9787559403902', '房思琪的初恋乐园', '吴九', '2023-10-17 15:25:00', '2023-10-31 15:25:00', 0),
+       (1018, '9787530218792', '人生海海', '郑十', '2023-10-18 10:40:00', '2023-11-01 10:40:00', 1),
+       (1019, '9787540489250', '云边有个小卖部', '王十一', '2023-10-19 14:05:00', '2023-11-02 14:05:00', 0),
+       (1020, '9787544294034', '霍乱时期的爱情', '李十二', '2023-10-20 08:20:00', '2023-11-03 08:20:00', 1);
+
 
 -- ----------------------------
 -- Table structure for lend_record
 -- ----------------------------
 DROP TABLE IF EXISTS `lend_record`;
-CREATE TABLE `lend_record`  (
-  `reader_id` bigint(0) NOT NULL COMMENT '读者id',
-  `isbn` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书编号',
-  `bookname` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图书名',
-  `lend_time` datetime(0) NULL DEFAULT NULL COMMENT '借书日期',
-  `return_time` datetime(0) NULL DEFAULT NULL COMMENT '还书日期',
-  `status` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '0：未归还 1：已归还',
-  `borrownum` int(0) NOT NULL COMMENT '此书被借阅次数'
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+CREATE TABLE `lend_record`
+(
+    `reader_id`   bigint(0)                                                     NOT NULL COMMENT '读者id',
+    `isbn`        varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '图书编号',
+    `bookname`    varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '图书名',
+    `lend_time`   datetime(0)                                                   NULL DEFAULT NULL COMMENT '借书日期',
+    `return_time` datetime(0)                                                   NULL DEFAULT NULL COMMENT '还书日期',
+    `status`      varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci   NULL DEFAULT NULL COMMENT '0：未归还 1：已归还',
+    `borrownum`   int(0)                                                        NOT NULL COMMENT '此书被借阅次数'
+) ENGINE = InnoDB
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci
+  ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of lend_record
 -- ----------------------------
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 10:57:02', '2021-12-18 11:03:54', '1', 2);
-INSERT INTO `lend_record` VALUES (13, '465132123123', '狂人日记', '2021-12-18 10:59:21', '2021-12-18 11:22:51', '1', 2);
-INSERT INTO `lend_record` VALUES (13, '54156461231', '十万个为什么', '2021-12-18 10:59:21', '2021-12-18 11:04:38', '1', 4);
-INSERT INTO `lend_record` VALUES (13, '54156461231', '十万个为什么', '2021-12-18 11:04:40', '2021-12-18 11:05:22', '1', 5);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:04:51', '2021-12-18 11:05:24', '1', 3);
-INSERT INTO `lend_record` VALUES (13, '54156461231', '十万个为什么', '2021-12-18 11:05:27', '2021-12-18 11:10:19', '1', 6);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:05:29', '2021-12-18 11:06:09', '1', 4);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:11', '2021-12-18 11:06:38', '1', 5);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:42', '2021-12-18 11:06:52', '1', 6);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:53', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:54', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:54', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:55', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:56', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:56', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:56', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (13, '92392321222', '算法笔记', '2021-12-18 11:06:56', '2021-12-18 11:10:20', '1', 7);
-INSERT INTO `lend_record` VALUES (14, '12341541321', '十万个为什么', '2021-12-18 16:27:35', '2021-12-21 20:18:58', '1', 1);
-INSERT INTO `lend_record` VALUES (14, '2312315132131', '五万个为什么', '2021-12-18 16:27:36', '2021-12-21 20:18:59', '1', 1);
-INSERT INTO `lend_record` VALUES (14, '25213121232', '一万个为什么', '2021-12-18 16:27:38', '2021-12-18 16:29:22', '1', 1);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-18 16:27:40', '2021-12-18 16:29:15', '1', 1);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-18 16:29:24', '2021-12-21 20:19:01', '1', 2);
-INSERT INTO `lend_record` VALUES (14, '25213121232', '一万个为什么', '2021-12-19 11:37:54', '2021-12-21 20:19:00', '1', 2);
-INSERT INTO `lend_record` VALUES (14, '345621212321', '伊索寓言', '2021-12-19 11:37:58', '2021-12-19 11:38:42', '1', 1);
-INSERT INTO `lend_record` VALUES (15, '345621212321', '伊索寓言', '2021-12-19 13:13:10', '2021-12-19 13:13:26', '1', 2);
-INSERT INTO `lend_record` VALUES (14, '12341541321', '十万个为什么', '2021-12-21 20:19:09', '2021-12-22 15:45:35', '1', 2);
-INSERT INTO `lend_record` VALUES (14, '25213121232', '一万个为什么', '2021-12-21 20:19:11', '2021-12-22 15:45:32', '1', 3);
-INSERT INTO `lend_record` VALUES (14, '2312315132131', '五万个为什么', '2021-12-21 20:20:00', '2021-12-22 15:45:34', '1', 2);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-21 20:20:01', '2021-12-22 15:45:27', '1', 3);
-INSERT INTO `lend_record` VALUES (14, '345621212321', '伊索寓言', '2021-12-21 20:20:02', '2021-12-21 20:20:11', '1', 3);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-22 15:45:37', '2021-12-22 15:45:39', '1', 4);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-22 15:46:15', '2021-12-22 15:51:05', '1', 5);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-22 15:51:12', '2021-12-22 15:51:15', '1', 6);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-22 15:51:16', '2021-12-22 16:48:09', '1', 7);
-INSERT INTO `lend_record` VALUES (14, '25213121232', '一万个为什么', '2021-12-22 16:48:10', '2021-12-22 16:48:13', '1', 4);
-INSERT INTO `lend_record` VALUES (14, '345621212321', '伊索寓言', '2021-12-22 16:48:19', '2021-12-22 17:30:46', '1', 4);
-INSERT INTO `lend_record` VALUES (14, '3213123123', '操作系统', '2021-12-22 17:30:42', NULL, '0', 8);
-INSERT INTO `lend_record` VALUES (14, '345621212321', '伊索寓言', '2021-12-22 17:30:48', NULL, '0', 9);
-INSERT INTO `lend_record` VALUES (16, '12341541321', '十万个为什么', '2021-12-23 14:55:34', '2022-04-18 16:36:54', '1', 3);
-INSERT INTO `lend_record` VALUES (16, '2312315132131', '五万个为什么', '2021-12-23 14:59:03', '2022-04-18 16:36:55', '1', 3);
-INSERT INTO `lend_record` VALUES (16, '25213121232', '一万个为什么', '2021-12-23 14:59:05', '2022-04-18 16:36:56', '1', 5);
-INSERT INTO `lend_record` VALUES (17, '54112312321', '格林童话', '2022-01-18 20:02:01', '2022-01-18 20:02:51', '1', 1);
-INSERT INTO `lend_record` VALUES (16, '12341541321', '十万个为什么', '2022-04-18 16:37:01', '2022-04-18 16:37:28', '1', 4);
-INSERT INTO `lend_record` VALUES (16, '12341541321', '十万个为什么', '2022-04-18 16:37:32', '2022-04-18 16:43:30', '1', 5);
-INSERT INTO `lend_record` VALUES (16, '12341541321', '十万个为什么', '2022-04-18 16:43:39', '2022-04-18 16:43:43', '1', 6);
-INSERT INTO `lend_record` VALUES (16, '12341541321', '十万个为什么', '2022-04-18 16:44:14', '2022-04-18 16:44:18', '1', 7);
+INSERT INTO `lend_record` (`reader_id`, `isbn`, `bookname`, `lend_time`, `return_time`, `status`, `borrownum`)
+VALUES (1001, '9787020002207', '红楼梦', '2023-09-01 09:30:00', '2023-09-15 14:20:00', '1', 1),
+       (1002, '9787020024759', '活着', '2023-09-02 10:15:00', '2023-09-16 11:30:00', '1', 1),
+       (1003, '9787530215593', '百年孤独', '2023-09-03 14:20:00', '2023-09-17 16:45:00', '1', 1),
+       (1004, '9787536692930', '三体', '2023-09-04 08:45:00', '2023-09-18 10:20:00', '1', 1),
+       (1005, '9787506365437', '1984', '2023-09-05 15:30:00', '2023-09-19 17:15:00', '1', 1),
+       (1006, '9787544253994', '小王子', '2023-09-06 11:10:00', '2023-09-20 13:25:00', '1', 1),
+       (1007, '9787020042494', '围城', '2023-09-07 09:25:00', '2023-09-21 11:40:00', '1', 1),
+       (1008, '9787544270878', '解忧杂货店', '2023-09-08 13:50:00', '2023-09-22 15:05:00', '1', 1),
+       (1009, '9787508647357', '人类简史', '2023-09-09 16:15:00', '2023-09-23 18:30:00', '1', 1),
+       (1010, '9787544291163', '白夜行', '2023-09-10 10:40:00', '2023-09-24 12:55:00', '1', 1),
+       (1011, '9787208061644', '追风筝的人', '2023-09-11 14:05:00', '2023-09-25 16:20:00', '1', 1),
+       (1012, '9787532755297', '月亮与六便士', '2023-09-12 08:20:00', '2023-09-26 10:35:00', '1', 1),
+       (1013, '9787020098378', '平凡的世界', '2023-09-13 12:45:00', '2023-09-27 14:00:00', '1', 1),
+       (1014, '9787544267242', '嫌疑人X的献身', '2023-09-14 15:10:00', '2023-09-28 17:25:00', '1', 1),
+       (1015, '9787532768303', '挪威的森林', '2023-09-15 09:35:00', '2023-09-29 11:50:00', '1', 1),
+       (1016, '9787108012930', '万历十五年', '2023-09-16 13:00:00', '2023-09-30 15:15:00', '1', 1),
+       (1017, '9787559403902', '房思琪的初恋乐园', '2023-09-17 16:25:00', '2023-10-01 18:40:00', '1', 1),
+       (1018, '9787530218792', '人生海海', '2023-09-18 10:50:00', '2023-10-02 13:05:00', '1', 1),
+       (1019, '9787540489250', '云边有个小卖部', '2023-09-19 14:15:00', '2023-10-03 16:30:00', '1', 1),
+       (1020, '9787544294034', '霍乱时期的爱情', '2023-09-20 08:30:00', '2023-10-04 10:45:00', '1', 1),
+       (1001, '9787020002207', '红楼梦', '2023-10-01 09:30:00', '2023-10-15 14:20:00', '1', 2),
+       (1002, '9787020024759', '活着', '2023-10-02 10:15:00', '2023-10-16 11:30:00', '1', 2),
+       (1003, '9787530215593', '百年孤独', '2023-10-03 14:20:00', '2023-10-17 16:45:00', '1', 2),
+       (1004, '9787536692930', '三体', '2023-10-04 08:45:00', '2023-10-18 10:20:00', '1', 2),
+       (1005, '9787506365437', '1984', '2023-10-05 15:30:00', '2023-10-19 17:15:00', '1', 2),
+       (1006, '9787544253994', '小王子', '2023-10-06 11:10:00', '2023-10-20 13:25:00', '1', 2),
+       (1007, '9787020042494', '围城', '2023-10-07 09:25:00', '2023-10-21 11:40:00', '1', 2),
+       (1008, '9787544270878', '解忧杂货店', '2023-10-08 13:50:00', '2023-10-22 15:05:00', '1', 2),
+       (1009, '9787508647357', '人类简史', '2023-10-09 16:15:00', '2023-10-23 18:30:00', '1', 2),
+       (1010, '9787544291163', '白夜行', '2023-10-10 10:40:00', '2023-10-24 12:55:00', '1', 2),
+       (1011, '9787208061644', '追风筝的人', '2023-10-11 14:05:00', '2023-10-25 16:20:00', '1', 2),
+       (1012, '9787532755297', '月亮与六便士', '2023-10-12 08:20:00', '2023-10-26 10:35:00', '1', 2),
+       (1013, '9787020098378', '平凡的世界', '2023-10-13 12:45:00', '2023-10-27 14:00:00', '1', 2),
+       (1014, '9787544267242', '嫌疑人X的献身', '2023-10-14 15:10:00', '2023-10-28 17:25:00', '1', 2),
+       (1015, '9787532768303', '挪威的森林', '2023-10-15 09:35:00', '2023-10-29 11:50:00', '1', 2),
+       (1016, '9787108012930', '万历十五年', '2023-10-16 13:00:00', '2023-10-30 15:15:00', '1', 2),
+       (1017, '9787559403902', '房思琪的初恋乐园', '2023-10-17 16:25:00', '2023-11-01 18:40:00', '1', 2),
+       (1018, '9787530218792', '人生海海', '2023-10-18 10:50:00', '2023-11-02 13:05:00', '1', 2),
+       (1019, '9787540489250', '云边有个小卖部', '2023-10-19 14:15:00', '2023-11-03 16:30:00', '1', 2),
+       (1020, '9787544294034', '霍乱时期的爱情', '2023-10-20 08:30:00', '2023-11-04 10:45:00', '1', 2),
+       (1001, '9787020002207', '红楼梦', '2023-11-01 09:30:00', NULL, '0', 3),
+       (1002, '9787020024759', '活着', '2023-11-02 10:15:00', NULL, '0', 3),
+       (1003, '9787530215593', '百年孤独', '2023-11-03 14:20:00', NULL, '0', 3),
+       (1004, '9787536692930', '三体', '2023-11-04 08:45:00', NULL, '0', 3),
+       (1005, '9787506365437', '1984', '2023-11-05 15:30:00', NULL, '0', 3),
+       (1006, '9787544253994', '小王子', '2023-11-06 11:10:00', NULL, '0', 3),
+       (1007, '9787020042494', '围城', '2023-11-07 09:25:00', NULL, '0', 3),
+       (1008, '9787544270878', '解忧杂货店', '2023-11-08 13:50:00', NULL, '0', 3),
+       (1009, '9787508647357', '人类简史', '2023-11-09 16:15:00', NULL, '0', 3),
+       (1010, '9787544291163', '白夜行', '2023-11-10 10:40:00', NULL, '0', 3),
+       (1011, '9787208061644', '追风筝的人', '2023-11-11 14:05:00', NULL, '0', 3),
+       (1012, '9787532755297', '月亮与六便士', '2023-11-12 08:20:00', NULL, '0', 3),
+       (1013, '9787020098378', '平凡的世界', '2023-11-13 12:45:00', NULL, '0', 3),
+       (1014, '9787544267242', '嫌疑人X的献身', '2023-11-14 15:10:00', NULL, '0', 3),
+       (1015, '9787532768303', '挪威的森林', '2023-11-15 09:35:00', NULL, '0', 3),
+       (1016, '9787108012930', '万历十五年', '2023-11-16 13:00:00', NULL, '0', 3),
+       (1017, '9787559403902', '房思琪的初恋乐园', '2023-11-17 16:25:00', NULL, '0', 3),
+       (1018, '9787530218792', '人生海海', '2023-11-18 10:50:00', NULL, '0', 3),
+       (1019, '9787540489250', '云边有个小卖部', '2023-11-19 14:15:00', NULL, '0', 3),
+       (1020, '9787544294034', '霍乱时期的爱情', '2023-11-20 08:30:00', NULL, '0', 3);
+
 
 -- ----------------------------
 -- Table structure for user
 -- ----------------------------
 DROP TABLE IF EXISTS `user`;
-CREATE TABLE `user`  (
-  `id` bigint(0) NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `username` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '用户名',
-  `password` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '密码',
-  `nick_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '姓名',
-  `phone` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '电话号码',
-  `sex` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '性别',
-  `address` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '地址',
-  `role` int(0) NOT NULL COMMENT '角色、1：管理员 2：普通用户',
-  PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 17 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表' ROW_FORMAT = Dynamic;
+CREATE TABLE `user`
+(
+    `id`        bigint(0)                                                     NOT NULL AUTO_INCREMENT COMMENT 'ID',
+    `username`  varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '用户名',
+    `password`  varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '密码',
+    `nick_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '姓名',
+    `phone`     varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '电话号码',
+    `sex`       varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '性别',
+    `address`   varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '地址',
+    `role`      int(0)                                                        NOT NULL COMMENT '角色、1：管理员 2：普通用户',
+    PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB
+  AUTO_INCREMENT = 17
+  CHARACTER SET = utf8mb4
+  COLLATE = utf8mb4_unicode_ci COMMENT = '用户信息表'
+  ROW_FORMAT = Dynamic;
 
 
 
